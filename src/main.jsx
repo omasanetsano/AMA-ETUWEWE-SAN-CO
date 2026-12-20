@@ -1,29 +1,29 @@
 import React,{useEffect,useState} from 'react';
 import{createRoot}from'react-dom/client';
-import{ArrowUpRight,ChevronDown,Mail,Phone,Menu,X,Scale,Building2,Users,Landmark,ShieldCheck,HeartHandshake,MapPin,ExternalLink,Navigation}from'lucide-react';
+import{ArrowUpRight,ChevronDown,Mail,Phone,Menu,X,Scale,Building2,Users,Landmark,ShieldCheck,HeartHandshake,MapPin,ExternalLink,Navigation,Gavel,Handshake,Zap,House,Fuel,Briefcase,FileText,TrendingDown,Plane,Ship,HardHat,Globe,Leaf,RadioTower,Search}from'lucide-react';
 import{motion,AnimatePresence}from'framer-motion';
 import'./styles.css';
 
 const practices=[
- ['Litigation',Scale,'Robust representation across trial and appellate courts, including the Federal High Court, Court of Appeal and Supreme Court.'],
- ['Arbitration',HeartHandshake,'Efficient dispute resolution and arbitration counsel focused on fair, practical outcomes.'],
- ['Energy Law',ShieldCheck,'Specialist advice for power, natural resources and renewable energy projects across Nigeria’s energy sector.'],
- ['Real Estate',Landmark,'Land acquisition, title verification, perfection of instruments, conveyancing and property development.'],
- ['Oil & Gas Law',Building2,'Counsel for the upstream, midstream and downstream petroleum industry, including host community trusts and compliance under the Petroleum Industry Act 2021.'],
- ['Corporate Law',Users,'Company formation, corporate governance, commercial contracts, banking, mergers and regulatory compliance for businesses of all sizes.']
+ ['Litigation',Gavel,'Robust representation across trial and appellate courts, including the Federal High Court, Court of Appeal and Supreme Court.'],
+ ['Arbitration',Handshake,'Efficient dispute resolution and arbitration counsel focused on fair, practical outcomes.'],
+ ['Energy Law',Zap,'Specialist advice for power, natural resources and renewable energy projects across Nigeria’s energy sector.'],
+ ['Real Estate',House,'Land acquisition, title verification, perfection of instruments, conveyancing and property development.'],
+ ['Oil & Gas Law',Fuel,'Counsel for the upstream, midstream and downstream petroleum industry, including host community trusts and compliance under the Petroleum Industry Act 2021.'],
+ ['Corporate Law',Briefcase,'Company formation, corporate governance, commercial contracts, banking, mergers and regulatory compliance for businesses of all sizes.']
 ];
 const allPractices=[...practices,
  ['Company & Corporate Governance',Building2,'Governance structures, company operations and corporate compliance.'],
- ['Commercial Law',Scale,'Practical advice for transactions, contracts and commercial relationships.'],
- ['Insolvency & Debt Recovery',ShieldCheck,'Business restructuring, receivership, liquidation and commercial debt recovery.'],
+ ['Commercial Law',FileText,'Practical advice for transactions, contracts and commercial relationships.'],
+ ['Insolvency & Debt Recovery',TrendingDown,'Business restructuring, receivership, liquidation and commercial debt recovery.'],
  ['Banking Law',Landmark,'Legal advice for banking operations, finance and related disputes.'],
- ['Aviation Law',ShieldCheck,'Advisory and dispute resolution for aviation operations, transactions and asset disputes.'],
- ['Maritime & Law of the Sea',Landmark,'Shipping, admiralty claims, marine insurance and law of the sea matters.'],
- ['Labour Law',Users,'Employment, workplace and labour-relations counsel.'],
- ['Immigration Law',Users,'Guidance for immigration processes affecting individuals and organisations.'],
- ['Environment & Pollution Law',ShieldCheck,'Environmental compliance, pollution matters and related disputes.'],
- ['Telecommunications',Building2,'Commercial and regulatory counsel for telecommunications matters.'],
- ['Civil Investigations',Scale,'Careful legal investigation and evidence-led advisory support.']
+ ['Aviation Law',Plane,'Advisory and dispute resolution for aviation operations, transactions and asset disputes.'],
+ ['Maritime & Law of the Sea',Ship,'Shipping, admiralty claims, marine insurance and law of the sea matters.'],
+ ['Labour Law',HardHat,'Employment, workplace and labour-relations counsel.'],
+ ['Immigration Law',Globe,'Guidance for immigration processes affecting individuals and organisations.'],
+ ['Environment & Pollution Law',Leaf,'Environmental compliance, pollution matters and related disputes.'],
+ ['Telecommunications',RadioTower,'Commercial and regulatory counsel for telecommunications matters.'],
+ ['Civil Investigations',Search,'Careful legal investigation and evidence-led advisory support.']
 ];
 const cases=[
  {img:'/images/case1.jpg',type:'CONTRACTUAL REVIEW',title:'Reviewing contractual documents for Chevron Nigeria Limited and its affiliates',result:'ENERGY ADVISORY'},
