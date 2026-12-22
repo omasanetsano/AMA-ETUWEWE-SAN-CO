@@ -1,0 +1,44 @@
+import{useEffect,useRef,useState}from'react';
+import{ArrowUpRight}from'lucide-react';
+import{motion,useScroll,useTransform,useSpring}from'framer-motion';
+import{Header,Label,CTA,SharedFooter}from'../components.jsx';
+import{practices,cases,practicePath,casePath}from'../data.js';
+
+function PracticeRail(){
+ const ref=useRef(null),railRef=useRef(null),trackRef=useRef(null);
+ const[dist,setDist]=useState(0);
+ const{scrollYProgress}=useScroll({target:ref,offset:['start start','end end']});
+ const smooth=useSpring(scrollYProgress,{stiffness:140,damping:30,mass:.4});
+ const x=useTransform(smooth,[0,1],[0,-dist]);
+ useEffect(()=>{
+  const measure=()=>{
+   const wide=matchMedia('(min-width:901px)').matches&&!matchMedia('(prefers-reduced-motion:reduce)').matches;
+   setDist(wide?Math.max(0,trackRef.current.scrollWidth-railRef.current.clientWidth):0)
+  };
+  measure();
+  const ro=new ResizeObserver(measure);ro.observe(railRef.current);ro.observe(trackRef.current);
+  return()=>ro.disconnect()
+ },[]);
+ return <section id="practice" className="pr" ref={ref} style={{'--dist':`${dist}px`}}>
+  <div className="pr-pin">
+   <header className="pr-head"><div><Label>CONFIDENCE, RESILIENCE & STRATEGIC PRECISION</Label><h2>We are driven by a clear purpose to protect rights &amp; pursue fair outcomes.</h2></div><a className="pr-btn pr-btn-light" href="/about">Learn More <ArrowUpRight/></a></header>
+   <div className="pr-rail" ref={railRef}>
+    <motion.div className="pr-track" ref={trackRef} style={{x:dist?x:0}}>
+     {practices.map(([name,Icon,text])=><article className="pr-card" key={name}><Icon weight="thin" aria-hidden="true"/><h3>{name}</h3><p>{text}</p><a className="pr-btn pr-btn-light" href={practicePath(name)}>Read More <ArrowUpRight/></a></article>)}
+     <aside className="pr-cta"><h3>We pursue excellence in every interaction and every outcome we work toward.</h3><div><p>We are here to help you make it right because we combine our deep legal knowledge with a strong record to fight for the justice our clients deserve.</p><a className="pr-btn pr-btn-light" href="/contact">Contact an Expert <ArrowUpRight/></a></div></aside>
+    </motion.div>
+   </div>
+  </div>
+ </section>
+}
+
+export default function HomePage(){return <main>
+<section id="home" className="hero"><Header/><div className="shade"/><motion.div className="hero-copy" initial={{opacity:0,y:35}} animate={{opacity:1,y:0}} transition={{duration:1}}><h1>Legal Practitioners,<br/>Arbitrators &amp;<br/>Notary Public.</h1><p>Combining professional expertise with a personalised approach to deliver value-added legal services across Nigeria.</p><div className="actions"><a href="/practice-areas">Practice Areas <ArrowUpRight/></a><a href="/about">Learn More <ArrowUpRight/></a></div></motion.div><div className="hero-bottom"><em>Trusted legal excellence since 1998.</em><div><a href={practicePath('Corporate Law')}>Corporate Law →</a><a href={practicePath('Energy Law')}>Energy Law →</a></div><p>Backed by broad legal experience and guided by a standard of excellence.</p></div></section>
+<section id="firm" className="intro"><div><Label>REFINED ADVOCACY FOR COMPLEX MATTERS</Label><h2>Delivering trusted legal services with experience and a pledge to justice.</h2></div><div><p>AMA ETUWEWE (SAN) & CO. is a firm of Legal Practitioners, Arbitrators and Notary Public based in Warri, Delta State, with a branch office in Abuja.</p><p>We combine professional expertise with a personalised approach to deliver value-added legal services to every client.</p><a className="line-link" href="/about">About Our Firm <ArrowUpRight/></a></div></section>
+<section className="results"><header><Label>DISTINGUISHED CASE RESULTS</Label><h2>More than twenty-five years of legal service across Nigeria.</h2></header><div>{[['25+','Years of excellence'],['1,000+','Cases won'],['20+','Expert attorneys'],['02','Office locations']].map(x=><article key={x[1]}><strong>{x[0]}</strong><p>{x[1]}</p></article>)}</div></section>
+<PracticeRail/>
+<section className="founder"><div className="portrait"><img src="/images/ama-etuwewe-principal-hd.jpg" alt="Managing partner"/><span>PRINCIPAL PARTNER</span></div><div><Label>AMA ETUWEWE, SAN · PRINCIPAL PARTNER</Label><h2>More than thirty-five years of advocacy, leadership and energy-sector experience.</h2><p>Our firm is built around professional expertise, practical advice and personal attention. We respond quickly and bring experienced counsel to challenging commercial, corporate and litigation matters.</p><a className="line-link" href="/attorneys">Meet Our Attorneys <ArrowUpRight/></a></div></section>
+<section id="cases" className="cases"><header><Label>SELECTED LEGAL BRIEFS</Label><h2>High-level representation and consultancy across key sectors.</h2></header><div>{cases.slice(0,3).map(c=><article key={c.title}><div><img src={c.img} alt=""/><span>{c.result}</span></div><p>{c.type}</p><h3>{c.title}</h3><a href={casePath(c)}>View Case <ArrowUpRight/></a></article>)}</div></section>
+<CTA/>
+<SharedFooter/>
+</main>}

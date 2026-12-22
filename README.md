@@ -9,13 +9,15 @@ Website for a Nigerian law firm, presenting its practice areas, attorneys, clien
 ## What's included
 
 - Home, about, practice areas, clientele and briefs, attorneys, insights and contact pages
-- Detail pages for practice areas
+- Detail pages for every practice area, department, brief and article
+- Consultation form that opens a pre-filled message in the visitor's email app
+- Page title and description set for each route in the browser
 - Office location map on the contact page
 - Shared spacing system and responsive layouts
 
 ## Stack
 
-React, Vite, Framer Motion, Lucide icons, deployed on Vercel. Routing is a small path-based switch in `src/main.jsx`, and `vercel.json` rewrites all paths to the single page.
+React, Vite, Framer Motion, Lucide and Phosphor icons, deployed on Vercel. Routing is a small path-to-page table in `src/main.jsx`, and `vercel.json` rewrites all paths to the single page. Pages are in `src/pages`, and their text is mostly in `src/data.js` and `src/details.js`.
 
 ## Running locally
 
@@ -26,8 +28,3 @@ npm run build
 ```
 
 No environment variables are needed. The project has no automated tests yet.
-
-## Next
-
-- Split `src/main.jsx` into page components
-- Set page titles and descriptions per route for search engines

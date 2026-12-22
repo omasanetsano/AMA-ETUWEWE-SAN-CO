@@ -1,0 +1,5 @@
+import{ArrowUpRight}from'lucide-react';
+import{InnerHero,Label,CTA,SharedFooter}from'../components.jsx';
+import{allPractices,practicePath}from'../data.js';
+
+export default function PracticesPage(){return <><InnerHero eyebrow="LEGAL EXPERTISE SHAPED AROUND YOUR NEEDS" title="Areas of Legal Practice"/><section className="page-intro"><Label>EXPERIENCE ACROSS A WIDE SPECTRUM OF LAW</Label><h2>Practical legal solutions for corporate, commercial and contentious matters.</h2><p>Our departments bring considerable experience to demanding legal problems and respond with timely, personalised counsel.</p></section><section className="practice-grid">{allPractices.map(([name,Icon,text])=><a href={practicePath(name)} key={name}><h2>{name}</h2><p>{text}</p><div className="pc-foot"><b>Read More <ArrowUpRight/></b><Icon weight="thin" aria-hidden="true"/></div></a>)}</section><section className="statement"><div><Label>TWENTY-FOUR HOUR LEGAL SERVICE</Label><h2>Timely solutions supported by experienced people and modern facilities.</h2></div><img src="/images/ama-etuwewe-office-hd.jpg" alt="AMA ETUWEWE SAN and Company office"/></section><CTA/><SharedFooter/></>}

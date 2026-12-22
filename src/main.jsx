@@ -1,116 +1,38 @@
-import React,{useEffect,useRef,useState} from 'react';
 import{createRoot}from'react-dom/client';
-import{ArrowUpRight,ChevronDown,Mail,Phone,Menu,X,Scale,Building2,Users,Landmark,ShieldCheck,HeartHandshake,MapPin,ExternalLink,Navigation}from'lucide-react';
-import{motion,AnimatePresence,useScroll,useTransform,useSpring}from'framer-motion';
-import{Gavel,Handshake,Lightning,HouseLine,GasPump,Briefcase,Buildings,Files,TrendDown,Bank,Airplane,Anchor,HardHat,GlobeHemisphereWest,Leaf,CellTower,MagnifyingGlass}from'@phosphor-icons/react';
+import{InnerHero,CTA,SharedFooter,PageEffects}from'./components.jsx';
+import{allPractices,attorneys,cases,posts,practicePath,departmentPath,casePath,postPath}from'./data.js';
+import{practiceDetails,departmentDetails,caseDetails,articles}from'./details.js';
+import HomePage from'./pages/HomePage.jsx';
+import AboutPage from'./pages/AboutPage.jsx';
+import PracticesPage from'./pages/PracticesPage.jsx';
+import CasesPage from'./pages/CasesPage.jsx';
+import AttorneysPage from'./pages/AttorneysPage.jsx';
+import BlogPage from'./pages/BlogPage.jsx';
+import ContactPage from'./pages/ContactPage.jsx';
+import{PracticeDetail,DepartmentDetail,CaseDetail,ArticlePage}from'./pages/DetailPages.jsx';
 import'./styles.css';
 
-const practices=[
- ['Litigation',Gavel,'Robust representation across trial and appellate courts, including the Federal High Court, Court of Appeal and Supreme Court.'],
- ['Arbitration',Handshake,'Efficient dispute resolution and arbitration counsel focused on fair, practical outcomes.'],
- ['Energy Law',Lightning,'Specialist advice for power, natural resources and renewable energy projects across Nigeria’s energy sector.'],
- ['Real Estate',HouseLine,'Land acquisition, title verification, perfection of instruments, conveyancing and property development.'],
- ['Oil & Gas Law',GasPump,'Counsel for the upstream, midstream and downstream petroleum industry, including host community trusts and compliance under the Petroleum Industry Act 2021.'],
- ['Corporate Law',Briefcase,'Company formation, corporate governance, commercial contracts, banking, mergers and regulatory compliance for businesses of all sizes.']
-];
-const allPractices=[...practices,
- ['Company & Corporate Governance',Buildings,'Governance structures, company operations and corporate compliance.'],
- ['Commercial Law',Files,'Practical advice for transactions, contracts and commercial relationships.'],
- ['Insolvency & Debt Recovery',TrendDown,'Business restructuring, receivership, liquidation and commercial debt recovery.'],
- ['Banking Law',Bank,'Legal advice for banking operations, finance and related disputes.'],
- ['Aviation Law',Airplane,'Advisory and dispute resolution for aviation operations, transactions and asset disputes.'],
- ['Maritime & Law of the Sea',Anchor,'Shipping, admiralty claims, marine insurance and law of the sea matters.'],
- ['Labour Law',HardHat,'Employment, workplace and labour-relations counsel.'],
- ['Immigration Law',GlobeHemisphereWest,'Guidance for immigration processes affecting individuals and organisations.'],
- ['Environment & Pollution Law',Leaf,'Environmental compliance, pollution matters and related disputes.'],
- ['Telecommunications',CellTower,'Commercial and regulatory counsel for telecommunications matters.'],
- ['Civil Investigations',MagnifyingGlass,'Careful legal investigation and evidence-led advisory support.']
-];
-const cases=[
- {img:'/images/case1.jpg',type:'CONTRACTUAL REVIEW',title:'Reviewing contractual documents for Chevron Nigeria Limited and its affiliates',result:'ENERGY ADVISORY'},
- {img:'/images/case2.jpg',type:'GAS SALES AGREEMENTS',title:'Negotiating and drafting agreements between Nigerian Gas Company and industrial end-users',result:'TRANSACTIONAL COUNSEL'},
- {img:'/images/case3.jpg',type:'OIL SPILL COMPENSATION',title:'Lead negotiation for compensation payments to host communities',result:'NEGOTIATION'},
- {img:'/images/ama-etuwewe-office-hd.jpg',type:'REGULATORY COMPLIANCE',title:'Legislative and regulatory advisory for major energy-sector clients',result:'COMPLIANCE'},
- {img:'/images/counsel.jpg',type:'DEBT RECOVERY',title:'Large-scale debt recovery for Nigerian banks and institutions',result:'FINANCIAL SERVICES'},
- {img:'/images/hero.jpg',type:'ARBITRATION',title:'Complex arbitration involving corporate and petroleum-sector parties',result:'DISPUTE RESOLUTION'}
-];
-const values=[['Integrity in practice','Responsibility, discretion and respect guide every instruction.'],['Commitment to clients','Focused attention and practical representation at every stage.'],['Excellence in service','Careful preparation and high standards in every interaction.'],['Trust & transparency','Clear advice, realistic expectations and dependable communication.']];
-const navLinks=[['Home','/'],['Our Firm','/about'],['Practice Areas','/practice-areas'],['Case Studies','/case-studies'],['Attorneys','/attorneys'],['Blog','/blog']];
-function Header(){const[open,setOpen]=useState(false);return <header className="nav"><a className="logo" href="/"><span><img src="/ama-symbol.png" alt=""/></span>AMA ETUWEWE (SAN) & CO.</a><nav>{navLinks.map(x=><a className={location.pathname===x[1]?'active':''} href={x[1]} key={x[0]}>{x[0]}</a>)}</nav><a className="consult" href="/contact">Free Consultation <ArrowUpRight/></a><button aria-label="Open navigation" className="menu" onClick={()=>setOpen(!open)}>{open?<X/>:<Menu/>}</button><AnimatePresence>{open&&<motion.div className="mobile-nav" initial={{opacity:0,y:-15}} animate={{opacity:1,y:0}} exit={{opacity:0,y:-15}}>{[...navLinks,['Contact','/contact']].map(x=><a href={x[1]} onClick={()=>setOpen(false)} key={x[0]}>{x[0]}<ArrowUpRight/></a>)}</motion.div>}</AnimatePresence></header>}
-function PracticeRail(){
- const ref=useRef(null),railRef=useRef(null),trackRef=useRef(null);
- const[dist,setDist]=useState(0);
- const{scrollYProgress}=useScroll({target:ref,offset:['start start','end end']});
- const smooth=useSpring(scrollYProgress,{stiffness:140,damping:30,mass:.4});
- const x=useTransform(smooth,[0,1],[0,-dist]);
- useEffect(()=>{
-  const measure=()=>{
-   const wide=matchMedia('(min-width:901px)').matches&&!matchMedia('(prefers-reduced-motion:reduce)').matches;
-   setDist(wide?Math.max(0,trackRef.current.scrollWidth-railRef.current.clientWidth):0)
-  };
-  measure();
-  const ro=new ResizeObserver(measure);ro.observe(railRef.current);ro.observe(trackRef.current);
-  return()=>ro.disconnect()
- },[]);
- return <section id="practice" className="pr" ref={ref} style={{'--dist':`${dist}px`}}>
-  <div className="pr-pin">
-   <header className="pr-head"><div><Label>CONFIDENCE, RESILIENCE & STRATEGIC PRECISION</Label><h2>We are driven by a clear purpose to protect rights &amp; pursue fair outcomes.</h2></div><a className="pr-btn pr-btn-light" href="/about">Learn More <ArrowUpRight/></a></header>
-   <div className="pr-rail" ref={railRef}>
-    <motion.div className="pr-track" ref={trackRef} style={{x:dist?x:0}}>
-     {practices.map(([name,Icon,text])=><article className="pr-card" key={name}><Icon weight="thin" aria-hidden="true"/><h3>{name}</h3><p>{text}</p><a className="pr-btn pr-btn-light" href="/practice-areas">Read More <ArrowUpRight/></a></article>)}
-     <aside className="pr-cta"><h3>We pursue excellence in every interaction and every outcome we work toward.</h3><div><p>We are here to help you make it right because we combine our deep legal knowledge with a strong record to fight for the justice our clients deserve.</p><a className="pr-btn pr-btn-light" href="/contact">Contact an Expert <ArrowUpRight/></a></div></aside>
-    </motion.div>
-   </div>
-  </div>
- </section>
-}
-function Label({children}){return <p className="label"><i/>{children}</p>}
-function App(){return <main>
-<section id="home" className="hero"><Header/><div className="shade"/><motion.div className="hero-copy" initial={{opacity:0,y:35}} animate={{opacity:1,y:0}} transition={{duration:1}}><h1>Legal Practitioners,<br/>Arbitrators &amp;<br/>Notary Public.</h1><p>Combining professional expertise with a personalised approach to deliver value-added legal services across Nigeria.</p><div className="actions"><a href="/practice-areas">Practice Areas <ArrowUpRight/></a><a href="/about">Learn More <ArrowUpRight/></a></div></motion.div><div className="hero-bottom"><em>Trusted legal excellence since 1998.</em><div><a href="/practice-areas">Corporate Law →</a><a href="/practice-areas">Energy Law →</a></div><p>Backed by broad legal experience and guided by a standard of excellence.</p></div></section>
-<section id="firm" className="intro"><div><Label>REFINED ADVOCACY FOR COMPLEX MATTERS</Label><h2>Delivering trusted legal services with experience and a pledge to justice.</h2></div><div><p>AMA ETUWEWE (SAN) & CO. is a firm of Legal Practitioners, Arbitrators and Notary Public based in Warri, Delta State, with a branch office in Abuja.</p><p>We combine professional expertise with a personalised approach to deliver value-added legal services to every client.</p><a className="line-link" href="/about">About Our Firm <ArrowUpRight/></a></div></section>
-<section className="results"><header><Label>DISTINGUISHED CASE RESULTS</Label><h2>More than twenty-five years of legal service across Nigeria.</h2></header><div>{[['25+','Years of excellence'],['1,000+','Cases won'],['20+','Expert attorneys'],['02','Office locations']].map(x=><article key={x[1]}><strong>{x[0]}</strong><p>{x[1]}</p></article>)}</div></section>
-<PracticeRail/>
-<section className="founder"><div className="portrait"><img src="/images/ama-etuwewe-principal-hd.jpg" alt="Managing partner"/><span>PRINCIPAL PARTNER</span></div><div><Label>AMA ETUWEWE, SAN · PRINCIPAL PARTNER</Label><h2>More than thirty-five years of advocacy, leadership and energy-sector experience.</h2><p>Our firm is built around professional expertise, practical advice and personal attention. We respond quickly and bring experienced counsel to challenging commercial, corporate and litigation matters.</p><a className="line-link" href="/attorneys">Meet Our Attorneys <ArrowUpRight/></a></div></section>
-<section id="cases" className="cases"><header><Label>SELECTED LEGAL BRIEFS</Label><h2>High-level representation and consultancy across key sectors.</h2></header><div>{cases.slice(0,3).map(c=><article key={c.title}><div><img src={c.img} alt=""/><span>{c.result}</span></div><p>{c.type}</p><h3>{c.title}</h3><a href="/case-studies">View Case <ArrowUpRight/></a></article>)}</div></section>
-<CTA/>
-<SharedFooter/>
-</main>}
-const attorneys=[
- {name:'Commercial Law',role:'Corporate governance, banking, insolvency, debt recovery, oil and gas, and commercial transactions'},
- {name:'Constitutional Law',role:'Constitutional litigation, human rights, international relations and public law'},
- {name:'Civil Litigation',role:'Civil disputes, appellate advocacy, arbitration, investigations and alternative dispute resolution'}
-];
-const partners=[
- {name:'Ama Vemaark Etuwewe, SAN',role:'Principal & Founding Partner',img:'/images/ama-etuwewe-principal-hd.jpg'},
- {name:'Sanchez Agumor, Esq.',role:'Partner & Head of Chambers',img:'/images/partner-sanchez-agumor.jpg'},
- {name:'Evarista Ilokhor, Esq.',role:'Partner',img:'/images/partner-evarista-ilokhor.jpg'}
-];
-const posts=[
- {title:'Petroleum Industry Act 2021: impact, challenges and opportunities',cat:'Energy law',date:'August 2025',img:'/images/blog-1.jpg'},
- {title:'What to expect during your first legal consultation',cat:'Legal process',date:'May 8, 2026',img:'/images/blog-2.jpg'},
- {title:'Understanding the importance of a clear legal strategy',cat:'Firm insights',date:'May 13, 2026',img:'/images/blog-3.jpg'},
- {title:'Protecting your interests in a commercial agreement',cat:'Corporate law',date:'May 19, 2026',img:'/images/case1.jpg'},
- {title:'Five questions to ask before a property transaction',cat:'Real estate',date:'May 25, 2026',img:'/images/case3.jpg'},
- {title:'Preparing well for a sensitive family matter',cat:'Private client',date:'June 2, 2026',img:'/images/case2.jpg'}
-];
-const clients=['Shell Petroleum Development Company','Chevron Nigeria Limited','Chevron U.S.A. Inc.','Nigerian National Petroleum Corporation','Nigerian Gas Company','Delta State Government','NDDC','DESOPADEC','Bureau of Public Enterprise','Petroleum Training Institute','First Bank of Nigeria','Sterling Bank','Guaranty Trust Bank','United Bank for Africa','FCMB','Wema Bank','Unity Bank','MTN Nigeria','Pinnacle Communications','INTELS Nigeria'];
-function InnerHero({eyebrow,title,image='/images/ama-etuwewe-office-hd.jpg'}){return <section className="inner-hero" style={{backgroundImage:`linear-gradient(0deg,#17100dcc,#17100d55),url(${image})`}}><Header/><motion.div initial={{opacity:0,y:30}} animate={{opacity:1,y:0}} transition={{duration:.8}}><p>{eyebrow}</p><h1>{title}</h1></motion.div></section>}
-function SharedFooter(){return <footer><div className="footer-top"><a className="logo" href="/"><span><img src="/ama-symbol.png" alt=""/></span>AMA ETUWEWE (SAN) & CO.</a><h2>Legal excellence<br/>since 1998.</h2></div><div className="footer-grid"><div><p>Legal Practitioners, Arbitrators and Notary Public serving clients across Nigeria.</p></div><div><b>FIRM</b><a href="/about">Our Firm</a><a href="/attorneys">Attorneys</a><a href="/case-studies">Case Studies</a></div><div><b>PRACTICE</b>{practices.slice(0,4).map(x=><a href={`/practice-areas/${x[0].toLowerCase().replaceAll(' ','-').replace('&','and')}`} key={x[0]}>{x[0]}</a>)}</div><div><b>CONTACT</b><a href="mailto:info@amaetulegal.org">Email</a><a href="tel:+2348033136059">Telephone</a><a href="/contact">Consultation</a></div></div><div className="copyright">© 2026 AMA ETUWEWE (SAN) & CO. <span>Warri · Abuja</span></div></footer>}
-function CTA(){return <section className="page-cta"><Label>TRUSTED REPRESENTATION</Label><h2>Our team works tirelessly to help clients regain control, clarity and confidence.</h2><a href="/contact">Speak With An Attorney <ArrowUpRight/></a></section>}
-function AboutPage(){return <><InnerHero eyebrow="THE PEOPLE AND PRINCIPLES BEHIND OUR WORK" title="Who Are We?" image="/images/counsel.jpg"/><section className="page-intro"><Label>OUR FIRM</Label><h2>Legal counsel defined by experience, integrity and meaningful client relationships.</h2><p>AMA ETUWEWE (SAN) & CO. is a firm of Legal Practitioners, Arbitrators and Notary Public based in Warri, Delta State, with a branch office in Abuja, Nigeria.</p><p className="lede">We are different from other law firms, not in what we do, but in the way we do it. We combine professional expertise with a personalised approach to deliver value-added legal services, meeting the needs of corporate and individual clients in the shortest possible time through an efficient twenty-four hour service supported by modern facilities and seasoned legal personnel.</p></section><section className="founder"><div className="portrait"><img src="/images/ama-etuwewe-principal-hd.jpg" alt="Ama Etuwewe SAN and Company legal counsel"/><span>PRINCIPAL PARTNER</span></div><div><Label>AMA VEMAARK ETUWEWE, SAN · PRINCIPAL &amp; FOUNDING PARTNER</Label><h2>Values that matter deeply to us include integrity, commitment and respect.</h2><p>Ama Vemaark Etuwewe, SAN is the firm’s Principal and Founding Partner, with more than 35 years of experience spanning oil and gas law, constitutional law, commercial litigation, arbitration and corporate governance. A graduate of the University of Benin (1989), he was elevated to the rank of Senior Advocate of Nigeria in 2019 and has served as Chairman of the Nigerian Bar Association Litigation Committee.</p><p>In 2025 he was a featured speaker at the NBA Annual General Conference, presenting on the Petroleum Industry Act 2021: its impact, challenges and opportunities.</p><div className="contact-row"><a href="mailto:info@amaetulegal.org"><Mail/>info@amaetulegal.org</a><a href="tel:+2348033136059"><Phone/>0803 313 6059</a></div></div></section><section className="values"><header><Label>A FOUNDATION OF PRINCIPLE</Label><h2>What guides every matter we accept.</h2></header><div>{values.map((x,i)=><article key={x[0]}><span>0{i+1}</span><h3>{x[0]}</h3><p>{x[1]}</p></article>)}</div></section><section className="awards"><Label>OUR SERVICE COMMITMENTS</Label>{['Client-first approach','Value for money','Dedicated workforce','Personalised approach','National and international reach','Timely solutions','Modern facilities'].map((x,i)=><div key={x}><span>0{i+1}</span><h3>{x}</h3><b>0{i+1}</b></div>)}</section><section className="page-intro alt"><Label>PROFESSIONAL AFFILIATIONS</Label><h2>Active members of the Nigerian legal community.</h2><p>Nigerian Bar Association (Warri Branch)<br/>NBA Section on Legal Practice<br/>NBA Section on Business Law<br/>Business Recovery and Insolvency Practitioners Association of Nigeria (BRIPAN)<br/>Maritime Lawyers Association of Nigeria</p></section><CTA/><SharedFooter/></>}
-function PracticesPage(){return <><InnerHero eyebrow="LEGAL EXPERTISE SHAPED AROUND YOUR NEEDS" title="Areas of Legal Practice"/><section className="page-intro"><Label>EXPERIENCE ACROSS A WIDE SPECTRUM OF LAW</Label><h2>Practical legal solutions for corporate, commercial and contentious matters.</h2><p>Our departments bring considerable experience to demanding legal problems and respond with timely, personalised counsel.</p></section><section className="practice-grid">{allPractices.map(([name,Icon,text],i)=><a href={`/practice-areas/${name.toLowerCase().replaceAll(' ','-').replaceAll('&','and')}`} key={name}><h2>{name}</h2><p>{text}</p><div className="pc-foot"><b>Read More <ArrowUpRight/></b><Icon weight="thin" aria-hidden="true"/></div></a>)}</section><section className="statement"><div><Label>TWENTY-FOUR HOUR LEGAL SERVICE</Label><h2>Timely solutions supported by experienced people and modern facilities.</h2></div><img src="/images/ama-etuwewe-office-hd.jpg" alt="AMA ETUWEWE SAN and Company office"/></section><CTA/><SharedFooter/></>}
-function CasesPage(){return <><InnerHero eyebrow="CORPORATE AND GOVERNMENTAL COUNSEL" title="Clientele & Briefs" image="/images/library.jpg"/><section className="page-intro"><Label>TRUSTED BY INDUSTRY LEADERS</Label><h2>More than one thousand legal briefs handled across public and private sectors.</h2><p>The firm reports serving more than 100 corporate clients and over 50 government institutions.</p></section><section className="client-list">{clients.map((name,i)=><div key={name}><span>{String(i+1).padStart(2,'0')}</span><h3>{name}</h3></div>)}</section><section className="case-grid">{cases.map((c,i)=><a href={`/case-studies/${c.type.toLowerCase().replaceAll(' ','-')}-${i+1}`} key={i}><div><img src={c.img} alt="Legal engagement"/><span>{c.result}</span></div><p>{c.type}</p><h2>{c.title}</h2><b>View Brief <ArrowUpRight/></b></a>)}</section><CTA/><SharedFooter/></>}
-function AttorneysPage(){return <><InnerHero eyebrow="EXPERIENCE WITH A PERSONAL COMMITMENT" title="Our Attorneys" image="/images/ama-etuwewe-principal-hd.jpg"/><section className="page-intro"><Label>TRUSTED REPRESENTATION</Label><h2>A focused team with the judgment to guide complex matters.</h2><p>The firm is structured around Commercial Law, Constitutional Law and Civil Litigation departments, each headed by a seasoned solicitor.</p></section><section className="partner-portraits">{partners.map((partner,i)=><article key={partner.name}><div><img src={partner.img} alt={`${partner.name}, ${partner.role}`}/><span>{String(i+1).padStart(2,"0")}</span></div><p>{partner.role}</p><h2>{partner.name}</h2></article>)}</section><section className="departments"><Label>OUR DEPARTMENTS</Label><div>{attorneys.map((a,i)=><a href={`/attorneys/${a.name.toLowerCase().replaceAll(' ','-')}`} key={a.name}><span>0{i+1}</span><h2>{a.name}</h2><p>{a.role}</p><b>Learn More <ArrowUpRight/></b></a>)}</div></section><CTA/><SharedFooter/></>}
-function BlogPage(){return <><InnerHero eyebrow="IDEAS AND LEGAL PERSPECTIVES" title="Latest Insights" image="/images/case2.jpg"/><section className="page-intro"><Label>FROM OUR TEAM</Label><h2>Clear perspectives for significant personal and commercial decisions.</h2></section><section className="blog-grid">{posts.map(p=><a href={`/blog/${p.title.toLowerCase().replace(/[^a-z0-9]+/g,'-')}`} key={p.title}><img src={p.img} alt="Article cover" onError={e=>e.currentTarget.src='/images/counsel.jpg'}/><p>{p.date} · {p.cat}</p><h2>{p.title}</h2><b>Read Article <ArrowUpRight/></b></a>)}</section><CTA/><SharedFooter/></>}
-function OfficeMap(){const map='https://www.google.com/maps?q=Gottgunst+Villa,+27+Gbiaye+Street,+3rd+Marine+Gate,+Warri,+Delta+State,+Nigeria&output=embed';const directions='https://www.google.com/maps/dir/?api=1&destination=Gottgunst+Villa%2C+27+Gbiaye+Street%2C+3rd+Marine+Gate%2C+Warri%2C+Delta+State%2C+Nigeria';return <section className="office-map"><header><Label>OUR LOCATIONS</Label><h2>Visit our offices.</h2></header><div className="map-frame"><iframe title="AMA ETUWEWE SAN and Company Warri office map" src={map} loading="lazy" referrerPolicy="no-referrer-when-downgrade"/><div className="map-card"><div><strong>Warri Head Office</strong><span>Warri, Delta State, Nigeria</span></div><a href={directions} target="_blank" rel="noreferrer" aria-label="Open Warri office in Google Maps"><ExternalLink/></a><a href={directions} target="_blank" rel="noreferrer" aria-label="Get directions to Warri office"><Navigation/></a></div><a className="map-brand" href={directions} target="_blank" rel="noreferrer"><MapPin/> AMA ETUWEWE (SAN) & CO.</a></div><div className="office-cards"><article><MapPin/><p><strong>Warri Head Office</strong><br/>Gottgunst Villa, 27 Gbiaye Street,<br/>3rd Marine Gate, Warri, Delta State</p></article><article><MapPin/><p><strong>Abuja Office</strong><br/>Plot 450, 45 Road, 1st Avenue,<br/>Gwanrinpa, Abuja, FCT</p></article></div></section>}
-function ContactPage(){return <><InnerHero eyebrow="START A CONFIDENTIAL CONVERSATION" title="Get In Touch" image="/images/gavel.jpg"/><section className="contact contact-page"><div><Label>AVAILABLE FOR URGENT MATTERS</Label><h2>Have legal questions? Ask our experts.</h2><p>Monday to Friday, 8:00 AM to 6:00 PM. Saturday, 9:00 AM to 2:00 PM. Emergency legal support is available by telephone.</p><a href="mailto:info@amaetulegal.org"><Mail/> info@amaetulegal.org</a><a href="tel:+2348033136059"><Phone/> 0803 313 6059</a><a href="tel:+2348093336059"><Phone/> 0809 333 6059</a></div><form onSubmit={e=>e.preventDefault()}><h3>Request a consultation</h3><div><label>Full name<input required/></label><label>Email address<input type="email" required/></label><label>Company name<input/></label><label>Phone number<input type="tel" required/></label></div><label>Type of matter<select>{allPractices.map(x=><option key={x[0]}>{x[0]}</option>)}</select></label><label>Message<textarea rows="5" required/></label><button>Submit Request <ArrowUpRight/></button></form></section><OfficeMap/><SharedFooter/></>}
-function DetailPage({kind}){const isPractice=kind==='practice';return <><InnerHero eyebrow={isPractice?'PRACTICE AREA':'AMA ETUWEWE LEGAL INSIGHTS'} title={isPractice?'Corporate Law':'A considered approach to complex legal decisions'} image={isPractice?'/images/ama-etuwewe-office-hd.jpg':'/images/counsel.jpg'}/><article className="detail-copy"><Label>{isPractice?'STRATEGIC COMMERCIAL COUNSEL':'LEGAL INSIGHT'}</Label><h2>{isPractice?'Practical legal guidance for businesses at every stage.':'Clarity begins with understanding the facts, risks and available choices.'}</h2><p>Strong legal work begins with careful listening. We examine the commercial and personal context, identify the material risks and build a focused plan around the outcome that matters.</p><h3>How we can help</h3><p>Our team advises with precision, communicates clearly and remains directly accountable throughout the engagement. Every recommendation is grounded in the facts and explained in practical terms.</p><blockquote>“Good counsel gives clients the confidence to make informed decisions.”</blockquote><a href="/contact">Discuss Your Matter <ArrowUpRight/></a></article><CTA/><SharedFooter/></>}
-function PageEffects(){const[loading,setLoading]=useState(true);useEffect(()=>{const timer=setTimeout(()=>setLoading(false),1050);const sections=[...document.querySelectorAll('main>section, #root>section, article.detail-copy')];const io=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('is-visible');io.unobserve(entry.target)}}),{threshold:.09,rootMargin:'0px 0px -7%'});sections.forEach((el,i)=>{el.classList.add('reveal-section');el.style.setProperty('--reveal-delay',`${Math.min(i%3,2)*70}ms`);io.observe(el)});let ticking=false;const progress=document.querySelector('.scroll-progress');const onScroll=()=>{if(ticking)return;ticking=true;requestAnimationFrame(()=>{const max=document.documentElement.scrollHeight-innerHeight;progress?.style.setProperty('--progress',max>0?`${scrollY/max*100}%`:'0%');document.documentElement.style.setProperty('--page-y',`${scrollY}px`);ticking=false})};addEventListener('scroll',onScroll,{passive:true});onScroll();return()=>{clearTimeout(timer);io.disconnect();removeEventListener('scroll',onScroll)}},[]);return <><div className="scroll-progress"/><AnimatePresence>{loading&&<motion.div className="page-loader" initial={{y:0}} exit={{y:'-100%'}} transition={{duration:.78,ease:[.76,0,.24,1]}}><motion.div initial={{opacity:0,y:16}} animate={{opacity:1,y:0}}><img src="/ama-symbol.png" alt=""/><span>AMA ETUWEWE (SAN) & CO.</span></motion.div><motion.i initial={{scaleX:0}} animate={{scaleX:1}} transition={{duration:.8,ease:[.65,0,.35,1]}}/></motion.div>}</AnimatePresence></>}
-function Router(){const p=location.pathname;if(p==='/')return <App/>;if(p==='/about')return <AboutPage/>;if(p==='/practice-areas')return <PracticesPage/>;if(p==='/case-studies')return <CasesPage/>;if(p==='/attorneys')return <AttorneysPage/>;if(p==='/blog')return <BlogPage/>;if(p==='/contact')return <ContactPage/>;if(p.startsWith('/practice-areas/'))return <DetailPage kind="practice"/>;if(p.startsWith('/blog/')||p.startsWith('/case-studies/')||p.startsWith('/attorneys/'))return <DetailPage/>;return <><InnerHero eyebrow="PAGE NOT FOUND" title="The page you requested could not be found."/><CTA/><SharedFooter/></>}
-createRoot(document.getElementById('root')).render(<><PageEffects/><Router/></>);
+const FIRM='AMA ETUWEWE (SAN) & CO.';
 
+// path -> [page, title, description]
+const routes={
+ '/':[<HomePage/>,null,'Legal practitioners, arbitrators and notary public in Warri and Abuja, serving corporate and individual clients across Nigeria since 1998.'],
+ '/about':[<AboutPage/>,'Our Firm','Meet the firm, its founding partner Ama Vemaark Etuwewe, SAN, and the principles that guide its work.'],
+ '/practice-areas':[<PracticesPage/>,'Practice Areas','Litigation, arbitration, energy, oil and gas, real estate, corporate law and more.'],
+ '/case-studies':[<CasesPage/>,'Clientele & Briefs','Selected legal briefs and clients across the public and private sectors.'],
+ '/attorneys':[<AttorneysPage/>,'Our Attorneys','The partners and departments of AMA ETUWEWE (SAN) & CO.'],
+ '/blog':[<BlogPage/>,'Latest Insights','Legal perspectives on energy, property, commercial agreements and more.'],
+ '/contact':[<ContactPage/>,'Contact','Request a consultation or visit our offices in Warri and Abuja.']
+};
+allPractices.forEach(p=>{routes[practicePath(p[0])]=[<PracticeDetail practice={p}/>,p[0],p[2]]});
+attorneys.forEach(a=>{routes[departmentPath(a.name)]=[<DepartmentDetail department={a}/>,`${a.name} Department`,departmentDetails[a.name].body]});
+cases.forEach(c=>{routes[casePath(c)]=[<CaseDetail item={c}/>,c.title,caseDetails[c.type].body]});
+posts.forEach(p=>{routes[postPath(p)]=[<ArticlePage post={p}/>,p.title,articles[p.title].lead]});
 
+const notFound=[<><InnerHero eyebrow="PAGE NOT FOUND" title="The page you requested could not be found."/><CTA/><SharedFooter/></>,'Page Not Found','The page you requested could not be found.'];
+const path=location.pathname.replace(/\/+$/,'')||'/';
+const[page,title,description]=Object.hasOwn(routes,path)?routes[path]:notFound;
+document.title=title?`${title} | ${FIRM}`:`${FIRM} | Legal Practitioners, Arbitrators & Notary Public`;
+document.querySelector('meta[name="description"]').content=description;
 
-
-
-
+createRoot(document.getElementById('root')).render(<><PageEffects/>{page}</>);
