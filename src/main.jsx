@@ -1,5 +1,7 @@
 import{createRoot}from'react-dom/client';
-import{InnerHero,CTA,SharedFooter,PageEffects}from'./components.jsx';
+import{flushSync}from'react-dom';
+import{MotionConfig}from'framer-motion';
+import{Header,InnerHero,CTA,SharedFooter,PageEffects}from'./components.jsx';
 import{allPractices,attorneys,cases,posts,practicePath,departmentPath,casePath,postPath}from'./data.js';
 import{practiceDetails,departmentDetails,caseDetails,articles}from'./details.js';
 import HomePage from'./pages/HomePage.jsx';
@@ -35,4 +37,6 @@ const[page,title,description]=Object.hasOwn(routes,path)?routes[path]:notFound;
 document.title=title?`${title} | ${FIRM}`:`${FIRM} | Legal Practitioners, Arbitrators & Notary Public`;
 document.querySelector('meta[name="description"]').content=description;
 
-createRoot(document.getElementById('root')).render(<><PageEffects/>{page}</>);
+// Rendered synchronously so the page is ready when the browser cross-fades to it.
+const root=createRoot(document.getElementById('root'));
+flushSync(()=>root.render(<MotionConfig reducedMotion="user"><PageEffects/><Header/>{page}</MotionConfig>));

@@ -1,7 +1,10 @@
 import{useState}from'react';
-import{ArrowUpRight,Mail,Phone,MapPin,ExternalLink,Navigation}from'lucide-react';
-import{InnerHero,Label,SharedFooter}from'../components.jsx';
-import{allPractices,contact}from'../data.js';
+import{ArrowUpRight}from'lucide-react';
+import{motion}from'framer-motion';
+import{MapPin,Clock,EnvelopeSimple,Phone as PhoneIcon,Siren}from'@phosphor-icons/react';
+import{InnerHero,Heading,Ico,Label,SharedFooter}from'../components.jsx';
+import{ease}from'../motion.js';
+import{allPractices,contact,offices}from'../data.js';
 
 // The site has no server, so the form hands the request to the visitor's own email app.
 function ConsultationForm(){
@@ -28,6 +31,19 @@ function ConsultationForm(){
  </form>
 }
 
-function OfficeMap(){const map='https://www.google.com/maps?q=Gottgunst+Villa,+27+Gbiaye+Street,+3rd+Marine+Gate,+Warri,+Delta+State,+Nigeria&output=embed';const directions='https://www.google.com/maps/dir/?api=1&destination=Gottgunst+Villa%2C+27+Gbiaye+Street%2C+3rd+Marine+Gate%2C+Warri%2C+Delta+State%2C+Nigeria';return <section className="office-map"><header><Label>OUR LOCATIONS</Label><h2>Visit our offices.</h2></header><div className="map-frame"><iframe title="AMA ETUWEWE SAN and Company Warri office map" src={map} loading="lazy" referrerPolicy="no-referrer-when-downgrade"/><div className="map-card"><div><strong>Warri Head Office</strong><span>Warri, Delta State, Nigeria</span></div><a href={directions} target="_blank" rel="noreferrer" aria-label="Open Warri office in Google Maps"><ExternalLink/></a><a href={directions} target="_blank" rel="noreferrer" aria-label="Get directions to Warri office"><Navigation/></a></div><a className="map-brand" href={directions} target="_blank" rel="noreferrer"><MapPin/> AMA ETUWEWE (SAN) & CO.</a></div><div className="office-cards"><article><MapPin/><p><strong>Warri Head Office</strong><br/>Gottgunst Villa, 27 Gbiaye Street,<br/>3rd Marine Gate, Warri, Delta State</p></article><article><MapPin/><p><strong>Abuja Office</strong><br/>Plot 450, 45 Road, 1st Avenue,<br/>Gwanrinpa, Abuja, FCT</p></article></div></section>}
+// Pick an office on the left; the map on the right follows.
+function OfficeMap(){
+ const[at,setAt]=useState(0),office=offices[at],q=encodeURIComponent(office.query);
+ return <section className="office-map"><header><Label>OUR LOCATIONS</Label><Heading>Visit our offices.</Heading></header>
+  <div className="office-layout">
+   <div className="office-list" data-stagger>{offices.map((o,i)=><article className={i===at?'on':''} key={o.name}>
+    {i===at&&<motion.i layoutId="office-bar" transition={{duration:.5,ease}}/>}
+    <button aria-pressed={i===at} onClick={()=>setAt(i)}><Ico as={MapPin}/><span><strong>{o.name}</strong>{o.lines[0]}<br/>{o.lines[1]}</span></button>
+    <a href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(o.query)}`} target="_blank" rel="noreferrer">Get directions to {o.city} <ArrowUpRight/></a>
+   </article>)}</div>
+   <div className="map-frame"><iframe key={office.name} title={`Map of the ${office.name}`} src={`https://www.google.com/maps?q=${q}&z=15&output=embed`} loading="lazy" referrerPolicy="no-referrer-when-downgrade"/></div>
+  </div>
+ </section>
+}
 
-export default function ContactPage(){return <><InnerHero eyebrow="START A CONFIDENTIAL CONVERSATION" title="Get In Touch" image="/images/gavel.jpg"/><section className="contact contact-page"><div><Label>AVAILABLE FOR URGENT MATTERS</Label><h2>Have legal questions? Ask our experts.</h2><p>Monday to Friday, 8:00 AM to 6:00 PM. Saturday, 9:00 AM to 2:00 PM. Emergency legal support is available by telephone.</p><a href="mailto:info@amaetulegal.org"><Mail/> info@amaetulegal.org</a><a href="tel:+2348033136059"><Phone/> 0803 313 6059</a><a href="tel:+2348093336059"><Phone/> 0809 333 6059</a></div><ConsultationForm/></section><OfficeMap/><SharedFooter/></>}
+export default function ContactPage(){return <><InnerHero eyebrow="START A CONFIDENTIAL CONVERSATION" title="Get In Touch" image="/images/gavel.jpg"/><section className="contact contact-page"><div><Label>AVAILABLE FOR URGENT MATTERS</Label><Heading>Have legal questions? Ask our experts.</Heading><div className="contact-tiles" data-stagger><p><Ico as={Clock}/><span>Monday to Friday, 8:00 AM to 6:00 PM<br/>Saturday, 9:00 AM to 2:00 PM</span></p><p><Ico as={Siren}/><span>Emergency legal support is available by telephone.</span></p><a href="tel:+2348033136059"><Ico as={PhoneIcon}/>0803 313 6059</a><a href="tel:+2348093336059"><Ico as={PhoneIcon}/>0809 333 6059</a><a href="mailto:info@amaetulegal.org"><Ico as={EnvelopeSimple}/>info@amaetulegal.org</a></div></div><ConsultationForm/></section><OfficeMap/><SharedFooter/></>}
