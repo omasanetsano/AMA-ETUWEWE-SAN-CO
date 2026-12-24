@@ -13,7 +13,15 @@ export function Header(){
   setSolid(y>40);
   if(Math.abs(y-before)>3)setAway(y>before&&y>320)
  });
- return <header className={`nav${solid?' solid':''}${away&&!open?' away':''}`}><a className="logo" href="/"><span><img src="/ama-symbol.png" alt=""/></span>AMA ETUWEWE (SAN) & CO.</a><nav>{navLinks.map(x=><a className={(x[1]==='/'?location.pathname==='/':location.pathname.startsWith(x[1]))?'active':''} href={x[1]} key={x[0]}>{x[0]}</a>)}</nav><a className="consult" href="/contact">Free Consultation <ArrowUpRight/></a><button aria-label={open?'Close navigation':'Open navigation'} aria-expanded={open} className="menu" onClick={()=>setOpen(!open)}>{open?<X/>:<Menu/>}</button><AnimatePresence>{open&&<motion.div className="mobile-nav" initial={{opacity:0,y:-15}} animate={{opacity:1,y:0}} exit={{opacity:0,y:-15,transition:{duration:.2}}} transition={{duration:.35,ease}}>{[...navLinks,['Contact','/contact']].map((x,i)=><motion.a href={x[1]} onClick={()=>setOpen(false)} key={x[0]} initial={{opacity:0,y:12}} animate={{opacity:1,y:0}} transition={{duration:.4,ease,delay:.05+i*.035}}>{x[0]}<ArrowUpRight/></motion.a>)}</motion.div>}</AnimatePresence></header>
+ useEffect(()=>{
+  if(!open)return;
+  const wide=matchMedia('(min-width:1101px)'),close=()=>setOpen(false),onKey=e=>e.key==='Escape'&&close();
+  document.documentElement.style.overflow='hidden';
+  addEventListener('keydown',onKey);wide.addEventListener('change',close);
+  return()=>{document.documentElement.style.overflow='';removeEventListener('keydown',onKey);wide.removeEventListener('change',close)}
+ },[open]);
+ // The glass sits outside the header: inside it, the browser would not blur the page behind.
+ return <><AnimatePresence>{open&&<motion.div className="menu-glass" aria-hidden="true" onClick={()=>setOpen(false)} initial={{opacity:0}} animate={{opacity:1}} exit={{opacity:0,transition:{duration:.25}}} transition={{duration:.35,ease}}/>}</AnimatePresence><header className={`nav${solid?' solid':''}${open?' open':''}${away&&!open?' away':''}`}><a className="logo" href="/"><span><img src="/ama-symbol.png" alt=""/></span>AMA ETUWEWE (SAN) & CO.</a><nav>{navLinks.map(x=><a className={(x[1]==='/'?location.pathname==='/':location.pathname.startsWith(x[1]))?'active':''} href={x[1]} key={x[0]}>{x[0]}</a>)}</nav><a className="consult" href="/contact">Free Consultation <ArrowUpRight/></a><button aria-label={open?'Close navigation':'Open navigation'} aria-expanded={open} className="menu" onClick={()=>setOpen(!open)}>{open?<X/>:<Menu/>}</button><AnimatePresence>{open&&<motion.div className="mobile-nav" initial={{opacity:0,y:-15}} animate={{opacity:1,y:0}} exit={{opacity:0,y:-15,transition:{duration:.2}}} transition={{duration:.35,ease}}>{[...navLinks,['Contact','/contact']].map((x,i)=><motion.a href={x[1]} onClick={()=>setOpen(false)} key={x[0]} initial={{opacity:0,y:12}} animate={{opacity:1,y:0}} transition={{duration:.4,ease,delay:.05+i*.035}}>{x[0]}<ArrowUpRight/></motion.a>)}</motion.div>}</AnimatePresence></header></>
 }
 
 export function Label({children}){return <p className="label"><i/>{children}</p>}
