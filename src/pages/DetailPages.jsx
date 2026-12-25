@@ -1,13 +1,13 @@
 import{ArrowUpRight}from'lucide-react';
 import{CheckCircle,Info,Phone,Clock}from'@phosphor-icons/react';
-import{InnerHero,Heading,Label,Ico,CTA,SharedFooter}from'../components.jsx';
+import{InnerHero,Heading,Label,Ico,CTA}from'../components.jsx';
 import{allPractices,practicePath,slugify}from'../data.js';
 import{practiceDetails,departmentDetails,caseDetails,articles}from'../details.js';
 
 const iconFor=name=>allPractices.find(p=>p[0]===name)[1];
 
 // Main copy on the left; a card on the right stays in view while reading.
-function DetailLayout({eyebrow,title,image,icon,label,lead,aside,children}){return <><InnerHero eyebrow={eyebrow} title={title} image={image} icon={icon}/><article className="detail-copy"><div><Label>{label}</Label><Heading>{lead}</Heading>{children}</div><aside data-rise>{aside}<div className="detail-contact"><h3>Discuss your matter</h3><p><Clock aria-hidden="true"/>Monday to Friday, 8:00 AM to 6:00 PM</p><p><Phone aria-hidden="true"/><a href="tel:+2348033136059">0803 313 6059</a></p><a className="btn" href="/contact">Request a Consultation <ArrowUpRight/></a></div></aside></article><CTA/><SharedFooter/></>}
+function DetailLayout({eyebrow,title,image,icon,label,lead,aside,children}){return <><InnerHero eyebrow={eyebrow} title={title} image={image} icon={icon}/><article className="detail-copy"><div><Label>{label}</Label><Heading>{lead}</Heading>{children}</div><aside data-rise>{aside}<div className="detail-contact"><h3>Discuss your matter</h3><p><Clock aria-hidden="true"/>Monday to Friday, 8:00 AM to 6:00 PM</p><p><Phone aria-hidden="true"/><a href="tel:+2348033136059">0803 313 6059</a></p><a className="btn" href="/contact">Request a Consultation <ArrowUpRight/></a></div></aside></article><CTA/></>}
 
 function RelatedPractices({names}){return <><h3>Related practice areas</h3><div className="tiles tiles-2" data-stagger>{names.map(n=><a className="tile tile-row" href={practicePath(n)} key={n}><Ico as={iconFor(n)}/><h4>{n}</h4><ArrowUpRight/></a>)}</div></>}
 

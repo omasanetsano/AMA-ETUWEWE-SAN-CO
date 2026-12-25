@@ -35,7 +35,11 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
 .label i{width:26px;height:1px;background:currentColor;flex:none}
 .line-link{display:flex;gap:25px;border-bottom:1px solid var(--ink);padding-bottom:8px;width:max-content;margin-top:34px;font-size:14px}
 
-.intro h2,.awards h2,.departments header h2,.practice h2,.results h2,.cases h2,.values h2,.contact h2,.statement h2,.office-map h2,.founder h2{font:var(--fs-h2)/1.06 var(--serif);letter-spacing:-.035em;margin:0;text-wrap:balance}
+.intro h2,.awards h2,.departments header h2,.results h2,.cases h2,.values h2,.contact h2,.statement h2,.office-map h2,.founder h2{font:var(--fs-h2)/1.06 var(--serif);letter-spacing:-.035em;margin:0;text-wrap:balance}
+
+.skip-link{position:fixed;z-index:90;left:16px;top:16px;padding:12px 18px;background:#fff;color:var(--ink);font-size:14px;transform:translateY(-200%)}
+.skip-link:focus{transform:none}
+#main:focus{outline:none}
 
 /* ---------- header / navigation ---------- */
 .logo{display:flex;align-items:center;gap:10px;font:clamp(17px,1.8vw,26px) var(--serif);white-space:nowrap;min-width:0}
@@ -63,8 +67,6 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
 .hero-bottom div{display:flex;gap:30px;font-size:14px}
 .hero-bottom p{margin:0;max-width:340px;justify-self:end;font-size:14px;line-height:1.5;color:#e7dfd5}
 
-/* ---------- inner-page hero ---------- */
-
 /* ---------- home: intro ---------- */
 .intro{padding:var(--sec-y) var(--pad-x);display:grid;grid-template-columns:1.3fr .7fr;gap:clamp(28px,5vw,80px);align-items:center}
 .intro p:not(.label){font-size:17px;line-height:1.75;color:var(--muted)}
@@ -73,8 +75,6 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
 /* ---------- home: stats ---------- */
 .results{background:var(--ink);color:#fff;padding:var(--sec-y) var(--pad-x)}
 .results strong{font:clamp(44px,4.4vw,58px) var(--serif)}
-
-/* ---------- home: practice preview ---------- */
 
 /* ---------- principal partner (home + about) ---------- */
 .founder{background:var(--paper);padding:var(--sec-y) var(--pad-x);display:grid;grid-template-columns:.7fr 1.3fr;gap:clamp(28px,5vw,72px);align-items:center}
@@ -112,8 +112,6 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
 .awards{padding:var(--sec-y) var(--pad-x);background:var(--cream)}
 
 
-/* ---------- closing call to action ---------- */
-
 /* ---------- listing grids ---------- */
 .case-grid b,.blog-grid b{display:flex;align-items:center;gap:10px;font-size:12px;font-weight:500;margin-top:16px}
 
@@ -135,8 +133,6 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
 .partner-portraits p{margin:20px 0 8px;color:var(--muted-2);font-size:11px;letter-spacing:.08em;text-transform:uppercase}
 .partner-portraits h2{font:clamp(25px,2.6vw,38px)/1.05 var(--serif);margin:0;letter-spacing:-.025em}
 
-/* ---------- detail pages ---------- */
-
 /* ---------- contact ---------- */
 .contact{padding:var(--sec-y) var(--pad-x);background:var(--dark-2);color:#fff;display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,72px);align-items:start}
 .contact h2{font-size:var(--fs-h2);margin-bottom:24px}
@@ -144,14 +140,15 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
 .contact form h3{font:34px var(--serif);margin-bottom:24px}
 .contact form>div{display:grid;grid-template-columns:1fr 1fr;gap:20px 24px;margin-bottom:20px}
 .contact label{font-size:11px;letter-spacing:.08em;display:block}.contact form>label{margin-bottom:20px}
-.contact input,.contact select,.contact textarea{width:100%;display:block;background:transparent;border:0;border-bottom:1px solid #ffffff5c;color:#fff;padding:12px 0;margin-top:6px;outline:none;font:inherit;font-size:15px;letter-spacing:0;border-radius:0}
+.contact input,.contact select,.contact textarea{width:100%;display:block;background:transparent;border:0;border-bottom:1px solid #ffffff5c;color:#fff;padding:12px 0;margin-top:6px;font:inherit;font-size:15px;letter-spacing:0;border-radius:0}
 .contact input:focus,.contact select:focus,.contact textarea:focus{border-bottom-color:#fff}
 .contact option{color:var(--ink)}
 .contact textarea{resize:vertical}
 .contact button{background:#fff;border:0;padding:17px 20px;margin-top:28px;display:flex;gap:30px;align-items:center;font:inherit;font-size:14px;cursor:pointer}
 .contact button:hover{background:#d8c7b8}
 .contact .form-note{color:#bfb4aa;font-size:13px;line-height:1.6;margin:18px 0 0}
-.contact .form-note a{color:#fff;text-decoration:underline}
+.contact .form-note a,.contact .text-button{color:#fff;text-decoration:underline}
+.contact .text-button,.contact .text-button:hover{display:inline;background:none;padding:0;margin:0;font-size:inherit}
 
 /* ---------- office map ---------- */
 .office-map{padding:var(--sec-y) var(--pad-x);background:var(--cream)}
@@ -189,17 +186,9 @@ a,button{transition:color .3s,background-color .3s,border-color .3s,gap .3s,tran
 a:active,button:active{transform:translateY(1px) scale(.985)}
 .mobile-nav a:hover{padding-left:8px}
 
-
-
-
-
-
-
-
-
 /* ---------- homepage practice rail (pinned, scroll-driven sideways) ---------- */
 .pr{position:relative;color:var(--white);background:radial-gradient(120% 90% at 85% 0%,#2a241b 0%,#17110e 55%,#100b09 100%);height:calc(100vh + var(--dist,0px))}
-.pr-pin{background:linear-gradient(90deg,#120d0af2 0%,#120d0ad9 38%,#120d0a8c 70%,#120d0a73 100%),linear-gradient(0deg,#120d0acc,#120d0a00 35%),url(/images/justice.jpg) 72% 14%/cover no-repeat,#17110e;position:sticky;top:0;height:100vh;min-height:620px;overflow:hidden;display:flex;flex-direction:column;justify-content:center;gap:clamp(28px,4vh,56px);padding:0 var(--pad-x)}
+.pr-pin{background:linear-gradient(90deg,#120d0af2 0%,#120d0ad9 38%,#120d0a8c 70%,#120d0a73 100%),linear-gradient(0deg,#120d0acc,#120d0a00 35%),url(/images/justice.jpg) 72% 14%/cover no-repeat,#17110e;position:sticky;top:0;height:100vh;min-height:620px;overflow:clip;display:flex;flex-direction:column;justify-content:center;gap:clamp(28px,4vh,56px);padding:0 var(--pad-x)}
 .pr-head{display:flex;justify-content:space-between;align-items:flex-end;gap:32px}
 .pr-head .label{margin-bottom:20px;text-transform:none;letter-spacing:0;font-size:14px;font-weight:400}
 .pr-head h2{font:clamp(32px,3.7vw,56px)/1.06 var(--serif);letter-spacing:-.035em;margin:0;max-width:15em;text-wrap:balance}
@@ -352,7 +341,7 @@ a:hover>.lucide-arrow-up-right,a:hover b>.lucide-arrow-up-right,button:hover>.lu
 @keyframes page-in{from{opacity:0;transform:translateY(14px)}}
 
 /* ---------- responsive (kept last so it wins) ---------- */
-@media(max-width:1100px){
+@media(max-width:1240px){
   .nav{grid-template-columns:minmax(0,1fr) auto}
   .nav nav,.consult{display:none}
   .menu{display:grid;background:none;border:1px solid #ffffff50;color:#fff;width:44px;height:44px;place-items:center;cursor:pointer}
@@ -365,7 +354,7 @@ a:hover>.lucide-arrow-up-right,a:hover b>.lucide-arrow-up-right,button:hover>.lu
 @media(max-width:900px){
   :root{--pad-x:24px;--nav-h:76px}
 
-  .results>header,.practice>header,.values>header,.cases>header,.office-map>header,.page-intro{grid-template-columns:1fr}
+  .results>header,.values>header,.cases>header,.office-map>header,.page-intro{grid-template-columns:1fr}
   
   .hero{min-height:clamp(640px,100dvh,820px)}
   .hero-bottom{grid-template-columns:1fr}
